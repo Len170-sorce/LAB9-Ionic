@@ -1,0 +1,285 @@
+<!-- Space Mission Control - home.page.html -->
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title size="large">
+      <ion-icon name="rocket" slot="start"></ion-icon>
+      CONTRACT38 - Space Mission Control
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="space-background">
+  
+  <!-- Mission Status Overview Section -->
+  <ion-card class="status-overview-card">
+    <ion-card-header>
+      <ion-card-title color="primary">
+        <ion-icon name="speedometer-outline" slot="start"></ion-icon>
+        Mission Status Overview
+      </ion-card-title>
+      <ion-card-subtitle>
+        Real-time monitoring of critical mission parameters
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <!-- Average Critical Parameter Display -->
+          <ion-col size="6">
+            <div class="status-display">
+              <h4>Average Critical Parameters</h4>
+              <ion-input 
+                class="status-input" 
+                placeholder="--%" 
+                readonly="true">
+              </ion-input>
+            </div>
+          </ion-col>
+          <!-- Fuel Level Display -->
+          <ion-col size="6">
+            <div class="status-display">
+              <h4>Current Fuel Level</h4>
+              <ion-input 
+                class="status-input" 
+                placeholder="--%" 
+                readonly="true">
+              </ion-input>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Spaceship Operation Parameters Card -->
+  <ion-card class="parameters-card">
+    <ion-card-header>
+      <ion-card-title color="secondary">
+        <ion-icon name="settings-outline" slot="start"></ion-icon>
+        Spaceship Operation Parameters
+      </ion-card-title>
+      <ion-card-subtitle>
+        Use range sliders to adjust mission-critical parameters
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      
+      <!-- Speed Parameter -->
+      <div class="parameter-container">
+        <div class="parameter-header">
+          <div class="parameter-info">
+            <ion-label>
+              <h3>Speed</h3>
+              <p class="parameter-range">Range: 1000 - 30000 km/h</p>
+            </ion-label>
+          </div>
+          <ion-input 
+            class="value-input" 
+            placeholder="Enter speed" 
+            type="number">
+          </ion-input>
+        </div>
+        <ion-item class="slider-item">
+          <ion-range 
+            min="1000" 
+            max="30000" 
+            pin="true" 
+            color="primary">
+            <ion-label slot="start">1000</ion-label>
+            <ion-label slot="end">30000</ion-label>
+          </ion-range>
+        </ion-item>
+      </div>
+
+      <!-- Fuel Level Parameter -->
+      <div class="parameter-container">
+        <div class="parameter-header">
+          <div class="parameter-info">
+            <ion-label>
+              <h3>Fuel Level</h3>
+              <p class="parameter-range">Range: 10 - 100%</p>
+            </ion-label>
+          </div>
+          <ion-input 
+            class="value-input" 
+            placeholder="Enter fuel %" 
+            type="number">
+          </ion-input>
+        </div>
+        <ion-item class="slider-item">
+          <ion-range 
+            min="10" 
+            max="100" 
+            value="75" 
+            pin="true" 
+            color="success">
+            <ion-label slot="start">10</ion-label>
+            <ion-label slot="end">100</ion-label>
+          </ion-range>
+        </ion-item>
+      </div>
+
+      <!-- Oxygen Level Parameter -->
+      <div class="parameter-container">
+        <div class="parameter-header">
+          <div class="parameter-info">
+            <ion-label>
+              <h3>Oxygen Level</h3>
+              <p class="parameter-range">Range: 20 - 100%</p>
+            </ion-label>
+          </div>
+          <ion-input 
+            class="value-input" 
+            placeholder="Enter oxygen %" 
+            type="number">
+          </ion-input>
+        </div>
+        <ion-item class="slider-item">
+          <ion-range 
+            min="20" 
+            max="100" 
+            value="85" 
+            pin="true" 
+            color="tertiary">
+            <ion-label slot="start">20</ion-label>
+            <ion-label slot="end">100</ion-label>
+          </ion-range>
+        </ion-item>
+      </div>
+
+      <!-- Temperature Parameter -->
+      <div class="parameter-container">
+        <div class="parameter-header">
+          <div class="parameter-info">
+            <ion-label>
+              <h3>Temperature</h3>
+              <p class="parameter-range">Range: -50°C - 50°C</p>
+            </ion-label>
+          </div>
+          <ion-input 
+            class="value-input" 
+            placeholder="Enter temp °C" 
+            type="number">
+          </ion-input>
+        </div>
+        <ion-item class="slider-item">
+          <ion-range 
+            min="-50" 
+            max="50" 
+            value="22" 
+            pin="true" 
+            color="warning">
+            <ion-label slot="start">-50</ion-label>
+            <ion-label slot="end">50</ion-label>
+          </ion-range>
+        </ion-item>
+      </div>
+
+      <!-- Radiation Shielding Level Parameter -->
+      <div class="parameter-container">
+        <div class="parameter-header">
+          <div class="parameter-info">
+            <ion-label>
+              <h3>Radiation Shielding Level</h3>
+              <p class="parameter-range">Range: 1 - 5</p>
+            </ion-label>
+          </div>
+          <ion-input 
+            class="value-input" 
+            placeholder="Enter level" 
+            type="number">
+          </ion-input>
+        </div>
+        <ion-item class="slider-item">
+          <ion-range 
+            min="1" 
+            max="5" 
+            value="3" 
+            pin="true" 
+            color="danger">
+            <ion-label slot="start">1</ion-label>
+            <ion-label slot="end">5</ion-label>
+          </ion-range>
+        </ion-item>
+      </div>
+
+      <!-- Communication Signal Strength Parameter -->
+      <div class="parameter-container">
+        <div class="parameter-header">
+          <div class="parameter-info">
+            <ion-label>
+              <h3>Communication Signal Strength</h3>
+              <p class="parameter-range">Range: 0 - 100%</p>
+            </ion-label>
+          </div>
+          <ion-input 
+            class="value-input" 
+            placeholder="Enter signal %" 
+            type="number">
+          </ion-input>
+        </div>
+        <ion-item class="slider-item">
+          <ion-range 
+            min="0" 
+            max="100" 
+            value="85" 
+            pin="true" 
+            color="medium">
+            <ion-label slot="start">0</ion-label>
+            <ion-label slot="end">100</ion-label>
+          </ion-range>
+        </ion-item>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Mission Control Actions -->
+  <ion-card class="actions-card">
+    <ion-card-header>
+      <ion-card-title color="tertiary">
+        <ion-icon name="flash-outline" slot="start"></ion-icon>
+        Mission Control Actions
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <ion-button 
+              expand="block" 
+              fill="outline" 
+              color="medium" 
+              class="control-button">
+              <ion-icon name="refresh-outline" slot="start"></ion-icon>
+              Reset Parameters
+            </ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button 
+              expand="block" 
+              fill="outline" 
+              color="danger" 
+              class="control-button">
+              <ion-icon name="warning-outline" slot="start"></ion-icon>
+              Emergency Protocol
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Mission Information Footer -->
+  <ion-card class="info-card">
+    <ion-card-content>
+      <ion-label>
+        <h2>Space Mission Control Parameters</h2>
+        <p>Advanced control system for spaceship operations monitoring</p>
+        <p><strong>Mission Status:</strong> Systems Ready for Operation</p>
+        <p><strong>Contract:</strong> CONTRACT38 Laboratory Implementation</p>
+      </ion-label>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

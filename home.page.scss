@@ -1,0 +1,385 @@
+/* Space-themed background with galaxy gradient and animated stars */
+.space-background {
+  --background: linear-gradient(135deg, #0c0c1d 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+  --color: #ffffff;
+  position: relative;
+  
+  /* Animated stars overlay */
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.9), transparent),
+      radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 160px 30px, rgba(255,255,255,0.7), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 15s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Twinkling animation for stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Status Overview Card Styling */
+.status-overview-card {
+  margin: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(64, 224, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  
+  ion-card-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    ion-card-title {
+      color: #40e0ff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 0 10px rgba(64, 224, 255, 0.5);
+      
+      ion-icon {
+        font-size: 24px;
+      }
+    }
+    
+    ion-card-subtitle {
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 8px;
+      font-style: italic;
+    }
+  }
+}
+
+/* Status display containers with glassmorphism */
+.status-display {
+  text-align: center;
+  padding: 16px;
+  background: rgba(64, 224, 255, 0.1);
+  border: 1px solid rgba(64, 224, 255, 0.3);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  
+  h4 {
+    margin: 0 0 12px 0;
+    color: #40e0ff;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .status-input {
+    --background: rgba(255, 255, 255, 0.1);
+    --color: #ffffff;
+    --placeholder-color: rgba(255, 255, 255, 0.5);
+    --border-radius: 8px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    border: 1px solid rgba(64, 224, 255, 0.5);
+  }
+}
+
+/* Main parameters card */
+.parameters-card {
+  margin: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  
+  ion-card-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    ion-card-title {
+      color: #ff6b6b;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+      
+      ion-icon {
+        font-size: 22px;
+      }
+    }
+    
+    ion-card-subtitle {
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 8px;
+    }
+  }
+}
+
+/* Individual parameter containers */
+.parameter-container {
+  margin-bottom: 28px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border-left: 4px solid #40e0ff;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(64, 224, 255, 0.2);
+  }
+}
+
+/* Parameter header layout */
+.parameter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+  
+  .parameter-info {
+    flex: 1;
+    
+    ion-label h3 {
+      margin: 0 0 4px 0;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .parameter-range {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 13px;
+    }
+  }
+}
+
+/* Value input styling */
+.value-input {
+  --background: rgba(255, 255, 255, 0.1);
+  --color: #40e0ff;
+  --placeholder-color: rgba(255, 255, 255, 0.4);
+  --border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 120px;
+  border: 1px solid rgba(64, 224, 255, 0.3);
+  backdrop-filter: blur(5px);
+  
+  &:focus {
+    border-color: #40e0ff;
+    box-shadow: 0 0 15px rgba(64, 224, 255, 0.4);
+  }
+}
+
+/* Range slider item styling */
+.slider-item {
+  --background: transparent;
+  --inner-padding: 0;
+  --padding: 0;
+  --border-color: transparent;
+  margin: 16px 0;
+  /* Remove screen movement effect */
+  overflow: visible;
+  
+  ion-range {
+    padding: 0 16px;
+    /* Ensure pin is visible and doesn't cause overflow */
+    overflow: visible;
+    
+    /* Custom range slider appearance */
+    --bar-background: rgba(255, 255, 255, 0.2);
+    --bar-background-active: var(--ion-color-primary);
+    --bar-height: 6px;
+    --bar-border-radius: 3px;
+    --knob-background: var(--ion-color-primary);
+    --knob-border-radius: 50%;
+    --knob-box-shadow: 0 2px 12px rgba(64, 224, 255, 0.6);
+    --knob-size: 22px;
+    
+    /* Enhanced pin styling for maximum visibility */
+    --pin-background: #000000;
+    --pin-color: #40e0ff;
+    --pin-font-size: 16px;
+    --pin-font-weight: 900;
+    --pin-padding: 10px 14px;
+    --pin-border-radius: 8px;
+    --pin-box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), 0 0 0 2px #40e0ff, 0 0 20px rgba(64, 224, 255, 0.6);
+    --pin-min-width: 60px;
+    
+    ion-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 12px;
+      font-weight: 500;
+    }
+  }
+}
+
+/* Actions card styling */
+.actions-card {
+  margin: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  
+  ion-card-header {
+    ion-card-title {
+      color: #4ecdc4;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+      
+      ion-icon {
+        font-size: 22px;
+      }
+    }
+  }
+  
+  .control-button {
+    height: 48px;
+    font-weight: 600;
+    --border-radius: 12px;
+    --border-width: 2px;
+    
+    ion-icon {
+      margin-right: 8px;
+    }
+    
+    &[color="medium"] {
+      --color: #ffffff;
+      --border-color: rgba(255, 255, 255, 0.5);
+      
+      &:hover {
+        --background: rgba(255, 255, 255, 0.1);
+      }
+    }
+    
+    &[color="danger"] {
+      --color: #ff453a;
+      --border-color: rgba(255, 69, 58, 0.5);
+      
+      &:hover {
+        --background: rgba(255, 69, 58, 0.1);
+      }
+    }
+  }
+}
+
+/* Information card styling */
+.info-card {
+  margin: 16px 16px 32px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  
+  ion-card-content {
+    text-align: center;
+    
+    ion-label {
+      h2 {
+        margin: 0 0 12px 0;
+        color: #40e0ff;
+        font-size: 20px;
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(64, 224, 255, 0.5);
+      }
+      
+      p {
+        margin: 6px 0;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+        
+        strong {
+          color: #ffffff;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+  .status-overview-card,
+  .parameters-card,
+  .actions-card,
+  .info-card {
+    margin: 12px 8px;
+  }
+  
+  .parameter-header {
+    flex-direction: column;
+    align-items: flex-start;
+    
+    .value-input {
+      align-self: flex-end;
+      margin-top: 8px;
+    }
+  }
+  
+  .parameter-container {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .status-display {
+    padding: 12px;
+    
+    h4 {
+      font-size: 12px;
+    }
+    
+    .status-input {
+      font-size: 18px;
+    }
+  }
+}
+
+/* Additional glowing effects for interactivity */
+.parameter-container:hover .value-input {
+  box-shadow: 0 0 20px rgba(64, 224, 255, 0.3);
+}
+
+ion-range:focus-within {
+  --knob-box-shadow: 0 2px 20px rgba(64, 224, 255, 0.8);
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(64, 224, 255, 0.5);
+  border-radius: 4px;
+  
+  &:hover {
+    background: rgba(64, 224, 255, 0.7);
+  }
+}
